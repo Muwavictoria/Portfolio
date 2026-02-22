@@ -1,20 +1,33 @@
-import Link from "next/link"
+import Link from "next/link";
+
+const socialLinks = [
+  { label: "GitHub", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "Twitter", href: "#" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t py-8 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <footer className="border-t border-border/70 py-10">
+      <div className="section-shell">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm md:flex-row">
+          <p className="text-muted-foreground">
+            &copy; {new Date().getFullYear()} Victoria Muwanguzi. Built with intention.
+          </p>
 
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Victoria Muwanguzi. All rights reserved.
-        </p>
-
-        <div className="flex gap-6 text-sm">
-          <Link href="#">GitHub</Link>
-          <Link href="#">LinkedIn</Link>
-          <Link href="#">Twitter</Link>
+          <div className="flex items-center gap-2">
+            {socialLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="rounded-full border border-transparent px-3 py-1.5 text-muted-foreground transition hover:border-border hover:bg-background/55 hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
